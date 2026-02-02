@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Arpita ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #d76ef5);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    font-size: 9vw;
+    color: white;
+    text-shadow: 0 0 15px #ff004c, 0 0 30px #ff4da6;
+    margin-top: 35vh;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 6vw;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+#yesBtn {
+    background: #ff0066;
+    color: white;
+    left: 25%;
+    top: 60%;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: white;
+    color: #ff0066;
+    left: 60%;
+    top: 60%;
+}
+
+#secondPage {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #ff4da6, #ff0066);
+}
+
+.bigHeart {
+    font-size: 30vw;
+    animation: explode 1s ease forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+.message {
+    color: white;
+    font-size: 8vw;
+    text-shadow: 0 0 15px #fff;
+}
+
+.smallHeart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my Valentine Arpita? ❤️</h1>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+<div id="secondPage">
+    <div style="position:absolute; top:40%; left:50%; transform:translate(-50%,-50%); text-align:center;">
+        <div class="bigHeart">❤️</div>
+        <div class="message">
+            Great decision taken by you ❤️<br>
+            I Love you Arpita
+        </div>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const secondPage = document.getElementById("secondPage");
+const question = document.getElementById("question");
+
+function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+document.addEventListener("mousemove", function(e) {
+    const rect = noBtn.getBoundingClientRect();
+    const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width/2),
+        e.clientY - (rect.top + rect.height/2)
+    );
+
+    if (distance < 100) moveNoButton();
+});
+
+document.addEventListener("touchstart", moveNoButton);
+
+yesBtn.addEventListener("click", function() {
+    question.style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    secondPage.style.display = "block";
+
+    for (let i = 0; i < 60; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("smallHeart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        secondPage.appendChild(heart);
+    }
+});
+</script>
+
+</body>
+</html>
